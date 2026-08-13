@@ -1,0 +1,373 @@
+[
+  {
+    "case_id": "sara_example_s1_a_2_iii_pos",
+    "filing_status": "married_joint",
+    "taxable_income": 95129,
+    "expected_tax": 22018,
+    "source_note": "Public SARA example: s1_a_2_iii_pos"
+  },
+  {
+    "case_id": "married_joint_36899",
+    "filing_status": "married_joint",
+    "taxable_income": 36899,
+    "expected_tax": 5535,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_joint_36900",
+    "filing_status": "married_joint",
+    "taxable_income": 36900,
+    "expected_tax": 5535,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_joint_36901",
+    "filing_status": "married_joint",
+    "taxable_income": 36901,
+    "expected_tax": 5535,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_joint_89149",
+    "filing_status": "married_joint",
+    "taxable_income": 89149,
+    "expected_tax": 20165,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_joint_89150",
+    "filing_status": "married_joint",
+    "taxable_income": 89150,
+    "expected_tax": 20165,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_joint_89151",
+    "filing_status": "married_joint",
+    "taxable_income": 89151,
+    "expected_tax": 20165,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_joint_139999",
+    "filing_status": "married_joint",
+    "taxable_income": 139999,
+    "expected_tax": 35928,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_joint_140000",
+    "filing_status": "married_joint",
+    "taxable_income": 140000,
+    "expected_tax": 35929,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_joint_140001",
+    "filing_status": "married_joint",
+    "taxable_income": 140001,
+    "expected_tax": 35929,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_joint_249999",
+    "filing_status": "married_joint",
+    "taxable_income": 249999,
+    "expected_tax": 75528,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_joint_250000",
+    "filing_status": "married_joint",
+    "taxable_income": 250000,
+    "expected_tax": 75529,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_joint_250001",
+    "filing_status": "married_joint",
+    "taxable_income": 250001,
+    "expected_tax": 75529,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_joint_upper_smoke",
+    "filing_status": "married_joint",
+    "taxable_income": 300000,
+    "expected_tax": 95329,
+    "source_note": "Upper-bracket smoke regression"
+  },
+  {
+    "case_id": "head_of_household_29599",
+    "filing_status": "head_of_household",
+    "taxable_income": 29599,
+    "expected_tax": 4440,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "head_of_household_29600",
+    "filing_status": "head_of_household",
+    "taxable_income": 29600,
+    "expected_tax": 4440,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "head_of_household_29601",
+    "filing_status": "head_of_household",
+    "taxable_income": 29601,
+    "expected_tax": 4440,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "head_of_household_76399",
+    "filing_status": "head_of_household",
+    "taxable_income": 76399,
+    "expected_tax": 17544,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "head_of_household_76400",
+    "filing_status": "head_of_household",
+    "taxable_income": 76400,
+    "expected_tax": 17544,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "head_of_household_76401",
+    "filing_status": "head_of_household",
+    "taxable_income": 76401,
+    "expected_tax": 17544,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "head_of_household_127499",
+    "filing_status": "head_of_household",
+    "taxable_income": 127499,
+    "expected_tax": 33385,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "head_of_household_127500",
+    "filing_status": "head_of_household",
+    "taxable_income": 127500,
+    "expected_tax": 33385,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "head_of_household_127501",
+    "filing_status": "head_of_household",
+    "taxable_income": 127501,
+    "expected_tax": 33385,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "head_of_household_249999",
+    "filing_status": "head_of_household",
+    "taxable_income": 249999,
+    "expected_tax": 77485,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "head_of_household_250000",
+    "filing_status": "head_of_household",
+    "taxable_income": 250000,
+    "expected_tax": 77485,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "head_of_household_250001",
+    "filing_status": "head_of_household",
+    "taxable_income": 250001,
+    "expected_tax": 77485,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "head_of_household_upper_smoke",
+    "filing_status": "head_of_household",
+    "taxable_income": 300000,
+    "expected_tax": 97285,
+    "source_note": "Upper-bracket smoke regression"
+  },
+  {
+    "case_id": "single_22099",
+    "filing_status": "single",
+    "taxable_income": 22099,
+    "expected_tax": 3315,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "single_22100",
+    "filing_status": "single",
+    "taxable_income": 22100,
+    "expected_tax": 3315,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "single_22101",
+    "filing_status": "single",
+    "taxable_income": 22101,
+    "expected_tax": 3315,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "single_53499",
+    "filing_status": "single",
+    "taxable_income": 53499,
+    "expected_tax": 12107,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "single_53500",
+    "filing_status": "single",
+    "taxable_income": 53500,
+    "expected_tax": 12107,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "single_53501",
+    "filing_status": "single",
+    "taxable_income": 53501,
+    "expected_tax": 12107,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "single_114999",
+    "filing_status": "single",
+    "taxable_income": 114999,
+    "expected_tax": 31172,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "single_115000",
+    "filing_status": "single",
+    "taxable_income": 115000,
+    "expected_tax": 31172,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "single_115001",
+    "filing_status": "single",
+    "taxable_income": 115001,
+    "expected_tax": 31172,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "single_249999",
+    "filing_status": "single",
+    "taxable_income": 249999,
+    "expected_tax": 79772,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "single_250000",
+    "filing_status": "single",
+    "taxable_income": 250000,
+    "expected_tax": 79772,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "single_250001",
+    "filing_status": "single",
+    "taxable_income": 250001,
+    "expected_tax": 79772,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "single_upper_smoke",
+    "filing_status": "single",
+    "taxable_income": 300000,
+    "expected_tax": 99572,
+    "source_note": "Upper-bracket smoke regression"
+  },
+  {
+    "case_id": "married_separate_18449",
+    "filing_status": "married_separate",
+    "taxable_income": 18449,
+    "expected_tax": 2767,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_separate_18450",
+    "filing_status": "married_separate",
+    "taxable_income": 18450,
+    "expected_tax": 2768,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_separate_18451",
+    "filing_status": "married_separate",
+    "taxable_income": 18451,
+    "expected_tax": 2768,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_separate_44574",
+    "filing_status": "married_separate",
+    "taxable_income": 44574,
+    "expected_tax": 10082,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_separate_44575",
+    "filing_status": "married_separate",
+    "taxable_income": 44575,
+    "expected_tax": 10083,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_separate_44576",
+    "filing_status": "married_separate",
+    "taxable_income": 44576,
+    "expected_tax": 10083,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_separate_69999",
+    "filing_status": "married_separate",
+    "taxable_income": 69999,
+    "expected_tax": 17964,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_separate_70000",
+    "filing_status": "married_separate",
+    "taxable_income": 70000,
+    "expected_tax": 17964,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_separate_70001",
+    "filing_status": "married_separate",
+    "taxable_income": 70001,
+    "expected_tax": 17965,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_separate_124999",
+    "filing_status": "married_separate",
+    "taxable_income": 124999,
+    "expected_tax": 37764,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_separate_125000",
+    "filing_status": "married_separate",
+    "taxable_income": 125000,
+    "expected_tax": 37764,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_separate_125001",
+    "filing_status": "married_separate",
+    "taxable_income": 125001,
+    "expected_tax": 37765,
+    "source_note": "Boundary regression generated from Section 1 formula"
+  },
+  {
+    "case_id": "married_separate_upper_smoke",
+    "filing_status": "married_separate",
+    "taxable_income": 180000,
+    "expected_tax": 59544,
+    "source_note": "Upper-bracket smoke regression"
+  }
+]

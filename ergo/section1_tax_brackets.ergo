@@ -1,0 +1,98 @@
+// SARA -> ErgoAI migration, Week 1
+// Scope: Section 1 tax-bracket arithmetic helpers only.
+
+// §1(a) Married filing jointly / surviving spouse
+s1_a_i(?Taxable_income, ?Tax) :-
+    ?Taxable_income =< 36900,
+    ?Tax \is round(?Taxable_income * 0.15).
+
+s1_a_ii(?Taxable_income, ?Tax) :-
+    ?Taxable_income =< 89150,
+    36900 < ?Taxable_income,
+    ?Tax \is round(5535 + (?Taxable_income - 36900) * 0.28).
+
+s1_a_iii(?Taxable_income, ?Tax) :-
+    ?Taxable_income =< 140000,
+    89150 < ?Taxable_income,
+    ?Tax \is round(20165 + (?Taxable_income - 89150) * 0.31).
+
+s1_a_iv(?Taxable_income, ?Tax) :-
+    ?Taxable_income =< 250000,
+    140000 < ?Taxable_income,
+    ?Tax \is round(35928.50 + (?Taxable_income - 140000) * 0.36).
+
+s1_a_v(?Taxable_income, ?Tax) :-
+    250000 < ?Taxable_income,
+    ?Tax \is round(75528.50 + (?Taxable_income - 250000) * 0.396).
+
+// §1(b) Heads of households
+s1_b_i(?Taxable_income, ?Tax) :-
+    ?Taxable_income =< 29600,
+    ?Tax \is round(?Taxable_income * 0.15).
+
+s1_b_ii(?Taxable_income, ?Tax) :-
+    ?Taxable_income =< 76400,
+    29600 < ?Taxable_income,
+    ?Tax \is round(4440 + (?Taxable_income - 29600) * 0.28).
+
+s1_b_iii(?Taxable_income, ?Tax) :-
+    ?Taxable_income =< 127500,
+    76400 < ?Taxable_income,
+    ?Tax \is round(17544 + (?Taxable_income - 76400) * 0.31).
+
+s1_b_iv(?Taxable_income, ?Tax) :-
+    ?Taxable_income =< 250000,
+    127500 < ?Taxable_income,
+    ?Tax \is round(33385 + (?Taxable_income - 127500) * 0.36).
+
+s1_b_v(?Taxable_income, ?Tax) :-
+    250000 < ?Taxable_income,
+    ?Tax \is round(77485 + (?Taxable_income - 250000) * 0.396).
+
+// §1(c) Unmarried individuals
+s1_c_i(?Taxable_income, ?Tax) :-
+    ?Taxable_income =< 22100,
+    ?Tax \is round(?Taxable_income * 0.15).
+
+s1_c_ii(?Taxable_income, ?Tax) :-
+    ?Taxable_income =< 53500,
+    22100 < ?Taxable_income,
+    ?Tax \is round(3315 + (?Taxable_income - 22100) * 0.28).
+
+s1_c_iii(?Taxable_income, ?Tax) :-
+    ?Taxable_income =< 115000,
+    53500 < ?Taxable_income,
+    ?Tax \is round(12107 + (?Taxable_income - 53500) * 0.31).
+
+s1_c_iv(?Taxable_income, ?Tax) :-
+    ?Taxable_income =< 250000,
+    115000 < ?Taxable_income,
+    ?Tax \is round(31172 + (?Taxable_income - 115000) * 0.36).
+
+s1_c_v(?Taxable_income, ?Tax) :-
+    250000 < ?Taxable_income,
+    ?Tax \is round(79772 + (?Taxable_income - 250000) * 0.396).
+
+// §1(d) Married filing separately
+s1_d_i(?Taxable_income, ?Tax) :-
+    ?Taxable_income =< 18450,
+    ?Tax \is round(?Taxable_income * 0.15).
+
+s1_d_ii(?Taxable_income, ?Tax) :-
+    ?Taxable_income =< 44575,
+    18450 < ?Taxable_income,
+    ?Tax \is round(2767.50 + (?Taxable_income - 18450) * 0.28).
+
+s1_d_iii(?Taxable_income, ?Tax) :-
+    ?Taxable_income =< 70000,
+    44575 < ?Taxable_income,
+    ?Tax \is round(10082.50 + (?Taxable_income - 44575) * 0.31).
+
+s1_d_iv(?Taxable_income, ?Tax) :-
+    ?Taxable_income =< 125000,
+    70000 < ?Taxable_income,
+    ?Tax \is round(17964.25 + (?Taxable_income - 70000) * 0.36).
+
+s1_d_v(?Taxable_income, ?Tax) :-
+    125000 < ?Taxable_income,
+    ?Tax \is round(37764.25 + (?Taxable_income - 125000) * 0.396).

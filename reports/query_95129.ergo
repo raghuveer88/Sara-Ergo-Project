@@ -1,0 +1,4 @@
+#include "ergo/section1_tax_brackets.ergo"
+
+// Generated regression query
+?- s1_a_iii(95129, ?Tax), writeln('SARA_ERGO_TAX')@\io, writeln(?Tax)@\io.

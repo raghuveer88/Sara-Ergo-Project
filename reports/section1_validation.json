@@ -1,0 +1,431 @@
+{
+  "total": 53,
+  "passed": 53,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sara_example_s1_a_2_iii_pos",
+      "expected_tax": 22018,
+      "oracle_tax": 22018,
+      "passed": true,
+      "filing_status": "married_joint",
+      "taxable_income": 95129
+    },
+    {
+      "case_id": "married_joint_36899",
+      "expected_tax": 5535,
+      "oracle_tax": 5535,
+      "passed": true,
+      "filing_status": "married_joint",
+      "taxable_income": 36899
+    },
+    {
+      "case_id": "married_joint_36900",
+      "expected_tax": 5535,
+      "oracle_tax": 5535,
+      "passed": true,
+      "filing_status": "married_joint",
+      "taxable_income": 36900
+    },
+    {
+      "case_id": "married_joint_36901",
+      "expected_tax": 5535,
+      "oracle_tax": 5535,
+      "passed": true,
+      "filing_status": "married_joint",
+      "taxable_income": 36901
+    },
+    {
+      "case_id": "married_joint_89149",
+      "expected_tax": 20165,
+      "oracle_tax": 20165,
+      "passed": true,
+      "filing_status": "married_joint",
+      "taxable_income": 89149
+    },
+    {
+      "case_id": "married_joint_89150",
+      "expected_tax": 20165,
+      "oracle_tax": 20165,
+      "passed": true,
+      "filing_status": "married_joint",
+      "taxable_income": 89150
+    },
+    {
+      "case_id": "married_joint_89151",
+      "expected_tax": 20165,
+      "oracle_tax": 20165,
+      "passed": true,
+      "filing_status": "married_joint",
+      "taxable_income": 89151
+    },
+    {
+      "case_id": "married_joint_139999",
+      "expected_tax": 35928,
+      "oracle_tax": 35928,
+      "passed": true,
+      "filing_status": "married_joint",
+      "taxable_income": 139999
+    },
+    {
+      "case_id": "married_joint_140000",
+      "expected_tax": 35929,
+      "oracle_tax": 35929,
+      "passed": true,
+      "filing_status": "married_joint",
+      "taxable_income": 140000
+    },
+    {
+      "case_id": "married_joint_140001",
+      "expected_tax": 35929,
+      "oracle_tax": 35929,
+      "passed": true,
+      "filing_status": "married_joint",
+      "taxable_income": 140001
+    },
+    {
+      "case_id": "married_joint_249999",
+      "expected_tax": 75528,
+      "oracle_tax": 75528,
+      "passed": true,
+      "filing_status": "married_joint",
+      "taxable_income": 249999
+    },
+    {
+      "case_id": "married_joint_250000",
+      "expected_tax": 75529,
+      "oracle_tax": 75529,
+      "passed": true,
+      "filing_status": "married_joint",
+      "taxable_income": 250000
+    },
+    {
+      "case_id": "married_joint_250001",
+      "expected_tax": 75529,
+      "oracle_tax": 75529,
+      "passed": true,
+      "filing_status": "married_joint",
+      "taxable_income": 250001
+    },
+    {
+      "case_id": "married_joint_upper_smoke",
+      "expected_tax": 95329,
+      "oracle_tax": 95329,
+      "passed": true,
+      "filing_status": "married_joint",
+      "taxable_income": 300000
+    },
+    {
+      "case_id": "head_of_household_29599",
+      "expected_tax": 4440,
+      "oracle_tax": 4440,
+      "passed": true,
+      "filing_status": "head_of_household",
+      "taxable_income": 29599
+    },
+    {
+      "case_id": "head_of_household_29600",
+      "expected_tax": 4440,
+      "oracle_tax": 4440,
+      "passed": true,
+      "filing_status": "head_of_household",
+      "taxable_income": 29600
+    },
+    {
+      "case_id": "head_of_household_29601",
+      "expected_tax": 4440,
+      "oracle_tax": 4440,
+      "passed": true,
+      "filing_status": "head_of_household",
+      "taxable_income": 29601
+    },
+    {
+      "case_id": "head_of_household_76399",
+      "expected_tax": 17544,
+      "oracle_tax": 17544,
+      "passed": true,
+      "filing_status": "head_of_household",
+      "taxable_income": 76399
+    },
+    {
+      "case_id": "head_of_household_76400",
+      "expected_tax": 17544,
+      "oracle_tax": 17544,
+      "passed": true,
+      "filing_status": "head_of_household",
+      "taxable_income": 76400
+    },
+    {
+      "case_id": "head_of_household_76401",
+      "expected_tax": 17544,
+      "oracle_tax": 17544,
+      "passed": true,
+      "filing_status": "head_of_household",
+      "taxable_income": 76401
+    },
+    {
+      "case_id": "head_of_household_127499",
+      "expected_tax": 33385,
+      "oracle_tax": 33385,
+      "passed": true,
+      "filing_status": "head_of_household",
+      "taxable_income": 127499
+    },
+    {
+      "case_id": "head_of_household_127500",
+      "expected_tax": 33385,
+      "oracle_tax": 33385,
+      "passed": true,
+      "filing_status": "head_of_household",
+      "taxable_income": 127500
+    },
+    {
+      "case_id": "head_of_household_127501",
+      "expected_tax": 33385,
+      "oracle_tax": 33385,
+      "passed": true,
+      "filing_status": "head_of_household",
+      "taxable_income": 127501
+    },
+    {
+      "case_id": "head_of_household_249999",
+      "expected_tax": 77485,
+      "oracle_tax": 77485,
+      "passed": true,
+      "filing_status": "head_of_household",
+      "taxable_income": 249999
+    },
+    {
+      "case_id": "head_of_household_250000",
+      "expected_tax": 77485,
+      "oracle_tax": 77485,
+      "passed": true,
+      "filing_status": "head_of_household",
+      "taxable_income": 250000
+    },
+    {
+      "case_id": "head_of_household_250001",
+      "expected_tax": 77485,
+      "oracle_tax": 77485,
+      "passed": true,
+      "filing_status": "head_of_household",
+      "taxable_income": 250001
+    },
+    {
+      "case_id": "head_of_household_upper_smoke",
+      "expected_tax": 97285,
+      "oracle_tax": 97285,
+      "passed": true,
+      "filing_status": "head_of_household",
+      "taxable_income": 300000
+    },
+    {
+      "case_id": "single_22099",
+      "expected_tax": 3315,
+      "oracle_tax": 3315,
+      "passed": true,
+      "filing_status": "single",
+      "taxable_income": 22099
+    },
+    {
+      "case_id": "single_22100",
+      "expected_tax": 3315,
+      "oracle_tax": 3315,
+      "passed": true,
+      "filing_status": "single",
+      "taxable_income": 22100
+    },
+    {
+      "case_id": "single_22101",
+      "expected_tax": 3315,
+      "oracle_tax": 3315,
+      "passed": true,
+      "filing_status": "single",
+      "taxable_income": 22101
+    },
+    {
+      "case_id": "single_53499",
+      "expected_tax": 12107,
+      "oracle_tax": 12107,
+      "passed": true,
+      "filing_status": "single",
+      "taxable_income": 53499
+    },
+    {
+      "case_id": "single_53500",
+      "expected_tax": 12107,
+      "oracle_tax": 12107,
+      "passed": true,
+      "filing_status": "single",
+      "taxable_income": 53500
+    },
+    {
+      "case_id": "single_53501",
+      "expected_tax": 12107,
+      "oracle_tax": 12107,
+      "passed": true,
+      "filing_status": "single",
+      "taxable_income": 53501
+    },
+    {
+      "case_id": "single_114999",
+      "expected_tax": 31172,
+      "oracle_tax": 31172,
+      "passed": true,
+      "filing_status": "single",
+      "taxable_income": 114999
+    },
+    {
+      "case_id": "single_115000",
+      "expected_tax": 31172,
+      "oracle_tax": 31172,
+      "passed": true,
+      "filing_status": "single",
+      "taxable_income": 115000
+    },
+    {
+      "case_id": "single_115001",
+      "expected_tax": 31172,
+      "oracle_tax": 31172,
+      "passed": true,
+      "filing_status": "single",
+      "taxable_income": 115001
+    },
+    {
+      "case_id": "single_249999",
+      "expected_tax": 79772,
+      "oracle_tax": 79772,
+      "passed": true,
+      "filing_status": "single",
+      "taxable_income": 249999
+    },
+    {
+      "case_id": "single_250000",
+      "expected_tax": 79772,
+      "oracle_tax": 79772,
+      "passed": true,
+      "filing_status": "single",
+      "taxable_income": 250000
+    },
+    {
+      "case_id": "single_250001",
+      "expected_tax": 79772,
+      "oracle_tax": 79772,
+      "passed": true,
+      "filing_status": "single",
+      "taxable_income": 250001
+    },
+    {
+      "case_id": "single_upper_smoke",
+      "expected_tax": 99572,
+      "oracle_tax": 99572,
+      "passed": true,
+      "filing_status": "single",
+      "taxable_income": 300000
+    },
+    {
+      "case_id": "married_separate_18449",
+      "expected_tax": 2767,
+      "oracle_tax": 2767,
+      "passed": true,
+      "filing_status": "married_separate",
+      "taxable_income": 18449
+    },
+    {
+      "case_id": "married_separate_18450",
+      "expected_tax": 2768,
+      "oracle_tax": 2768,
+      "passed": true,
+      "filing_status": "married_separate",
+      "taxable_income": 18450
+    },
+    {
+      "case_id": "married_separate_18451",
+      "expected_tax": 2768,
+      "oracle_tax": 2768,
+      "passed": true,
+      "filing_status": "married_separate",
+      "taxable_income": 18451
+    },
+    {
+      "case_id": "married_separate_44574",
+      "expected_tax": 10082,
+      "oracle_tax": 10082,
+      "passed": true,
+      "filing_status": "married_separate",
+      "taxable_income": 44574
+    },
+    {
+      "case_id": "married_separate_44575",
+      "expected_tax": 10083,
+      "oracle_tax": 10083,
+      "passed": true,
+      "filing_status": "married_separate",
+      "taxable_income": 44575
+    },
+    {
+      "case_id": "married_separate_44576",
+      "expected_tax": 10083,
+      "oracle_tax": 10083,
+      "passed": true,
+      "filing_status": "married_separate",
+      "taxable_income": 44576
+    },
+    {
+      "case_id": "married_separate_69999",
+      "expected_tax": 17964,
+      "oracle_tax": 17964,
+      "passed": true,
+      "filing_status": "married_separate",
+      "taxable_income": 69999
+    },
+    {
+      "case_id": "married_separate_70000",
+      "expected_tax": 17964,
+      "oracle_tax": 17964,
+      "passed": true,
+      "filing_status": "married_separate",
+      "taxable_income": 70000
+    },
+    {
+      "case_id": "married_separate_70001",
+      "expected_tax": 17965,
+      "oracle_tax": 17965,
+      "passed": true,
+      "filing_status": "married_separate",
+      "taxable_income": 70001
+    },
+    {
+      "case_id": "married_separate_124999",
+      "expected_tax": 37764,
+      "oracle_tax": 37764,
+      "passed": true,
+      "filing_status": "married_separate",
+      "taxable_income": 124999
+    },
+    {
+      "case_id": "married_separate_125000",
+      "expected_tax": 37764,
+      "oracle_tax": 37764,
+      "passed": true,
+      "filing_status": "married_separate",
+      "taxable_income": 125000
+    },
+    {
+      "case_id": "married_separate_125001",
+      "expected_tax": 37765,
+      "oracle_tax": 37765,
+      "passed": true,
+      "filing_status": "married_separate",
+      "taxable_income": 125001
+    },
+    {
+      "case_id": "married_separate_upper_smoke",
+      "expected_tax": 59544,
+      "oracle_tax": 59544,
+      "passed": true,
+      "filing_status": "married_separate",
+      "taxable_income": 180000
+    }
+  ]
+}
