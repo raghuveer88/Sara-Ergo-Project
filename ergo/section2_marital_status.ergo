@@ -1,4 +1,4 @@
-// SARA -> ErgoAI migration, Week 2
+// SARA -> ErgoAI migration, Section 2 dependency slice
 // Scope: IRC Section 2(b)(2)(B)-(C), determination of marital status.
 // Upstream: statutes/prolog/section2.pl and statutes/source/section2 in SARA.
 //

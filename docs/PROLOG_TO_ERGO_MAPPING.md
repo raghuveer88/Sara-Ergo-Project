@@ -1,6 +1,6 @@
 # Prolog → ErgoAI mapping notes
 
-## Week 1 — §1 arithmetic
+## §1 arithmetic foundation
 
 | SWI-Prolog pattern | ErgoAI form | Note |
 |---|---|---|
@@ -13,9 +13,9 @@
 The §1 helpers avoid events, dates, cross-references, and default negation. They
 established the rule → fixture → oracle → report workflow.
 
-## Week 2 — §2(b)(2)(B)–(C)
+## §2(b)(2)(B)–(C) dependency slice
 
-| SARA Prolog pattern | Week 2 ErgoAI form | Decision |
+| SARA Prolog pattern | ErgoAI form | Decision |
 |---|---|---|
 | ISO date string `"2014-07-09"` | Integer `20140709` | Lossless normalization makes numeric ordering chronological. |
 | `is_before(A, B)` | `?A =< ?B` | SARA's helper is inclusive despite its name. |

@@ -43,7 +43,7 @@ def build_parser() -> argparse.ArgumentParser:
     validate.add_argument("--report", type=Path, default=Path("reports/section1_validation.json"))
 
     validate_cases_parser = sub.add_parser(
-        "validate-cases", help="Validate the Week 2 statutory reasoning cases"
+        "validate-cases", help="Validate the Section 2 statutory reasoning cases"
     )
     validate_cases_parser.add_argument(
         "--fixtures",
@@ -51,7 +51,7 @@ def build_parser() -> argparse.ArgumentParser:
         default=Path("fixtures/section2_marital_status_cases.json"),
     )
     validate_cases_parser.add_argument(
-        "--report", type=Path, default=Path("reports/week2_case_validation.json")
+        "--report", type=Path, default=Path("reports/section2_case_validation.json")
     )
     validate_cases_parser.add_argument("--repo-root", type=Path, default=Path("."))
 
@@ -82,7 +82,7 @@ def build_parser() -> argparse.ArgumentParser:
         default=Path("fixtures/section2_marital_status_cases.json"),
     )
     validate_all.add_argument(
-        "--case-report", type=Path, default=Path("reports/week2_case_validation.json")
+        "--case-report", type=Path, default=Path("reports/section2_case_validation.json")
     )
     validate_all.add_argument("--repo-root", type=Path, default=Path("."))
 
@@ -157,7 +157,7 @@ def main(argv: list[str] | None = None) -> int:
                 f"failed={section1_total-section1_passed}"
             )
             print(
-                f"week2: validated={case_total} passed={case_passed} "
+                f"section2: validated={case_total} passed={case_passed} "
                 f"failed={case_total-case_passed}"
             )
             print(

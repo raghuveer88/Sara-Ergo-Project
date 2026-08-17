@@ -23,7 +23,7 @@ QUERY_ARITIES = {"s2_b_2_B": 3, "s2_b_2_C": 4}
 
 
 class CaseFixtureError(ValueError):
-    """Raised when a Week 2 case fixture does not match the expected schema."""
+    """Raised when a statutory reasoning fixture does not match the expected schema."""
 
 
 class ExpectedOutcome(str, Enum):

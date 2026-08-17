@@ -76,7 +76,7 @@ def test_missing_fixture_file_returns_nonzero(tmp_path, capsys):
     assert "missing.json" in capsys.readouterr().err
 
 
-def test_validate_all_runs_week1_and_week2(tmp_path, capsys):
+def test_validate_all_runs_arithmetic_and_section2(tmp_path, capsys):
     result = main(
         [
             "validate-all",
@@ -87,7 +87,7 @@ def test_validate_all_runs_week1_and_week2(tmp_path, capsys):
             "--case-fixtures",
             str(FIXTURES),
             "--case-report",
-            str(tmp_path / "week2.json"),
+            str(tmp_path / "section2.json"),
             "--repo-root",
             str(ROOT),
         ]
@@ -95,5 +95,5 @@ def test_validate_all_runs_week1_and_week2(tmp_path, capsys):
     assert result == 0
     output = capsys.readouterr().out
     assert "section1: validated=53 passed=53 failed=0" in output
-    assert "week2: validated=4 passed=4 failed=0" in output
+    assert "section2: validated=4 passed=4 failed=0" in output
     assert "all: validated=57 passed=57 failed=0" in output

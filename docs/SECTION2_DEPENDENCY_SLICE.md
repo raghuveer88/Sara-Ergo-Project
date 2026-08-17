@@ -1,4 +1,4 @@
-# Week 2 technical note — §2 marital-status dependency
+# Technical note — §2 marital-status dependency
 
 ## Selected statute and predicates
 
@@ -27,7 +27,7 @@ flowchart TD
 
 ## Why this slice
 
-Week 1 migrated §1 arithmetic. Section 1 relies on legal filing status, so §2's
+The initial migration stage covered §1 arithmetic. Section 1 relies on legal filing status, so §2's
 status rules are a natural next layer. These two adjacent subsections form a
 small dependency with a genuine exception, temporal overlap, multiple event-role
 facts, and matched positive/negative SARA cases. The slice is narrow enough to

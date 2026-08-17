@@ -1,6 +1,6 @@
-# SARA → ErgoAI Weekly Progress
+# SARA → ErgoAI Progress
 
-## Week 1 — Arithmetic migration foundation
+## Arithmetic migration foundation
 
 ### Goal
 
@@ -29,7 +29,7 @@ statutes with cross-references, temporal conditions, and negation.
 - Cross-section dependencies, temporal reasoning, and negation were deferred.
 - Neither SWI-Prolog nor ErgoAI engine execution was claimed.
 
-## Week 2 — §2 marital-status dependency and exception
+## §2 marital-status dependency and exception
 
 ### Goal
 
@@ -72,14 +72,14 @@ makes (B) true and blocks (C).
   scoping under ErgoAI default negation.
 - Added static rule-file/predicate checks and discrepancy categories.
 - Added `validate-cases`, `render-case-query`, and `validate-all` CLI commands.
-- Preserved all Week 1 commands.
+- Preserved all existing §1 commands.
 - Hardened the external engine runner and added mocked subprocess tests.
 - Generalized project metadata and added Python 3.10–3.12 CI.
 
 ### Validation
 
-- Week 1: 53/53 arithmetic fixtures matched.
-- Week 2: 4/4 authoritative outcomes matched the focused Python evaluator.
+- Arithmetic validation: 53/53 fixtures matched.
+- §2 case validation: 4/4 authoritative outcomes matched the focused Python evaluator.
 - Aggregate: 57/57 validation cases matched.
 - Test suite: 48 tests passed.
 - Generated programs were statically checked and written for later ErgoAI use.
