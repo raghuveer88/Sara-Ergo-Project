@@ -1,29 +1,28 @@
-# Prolog → ErgoAI mapping notes used in Week 1
+# Prolog → ErgoAI mapping notes
 
-This week intentionally limits the executable port to the self-contained arithmetic
-predicates in SARA §1.
+## Week 1 — §1 arithmetic
 
-| SWI-Prolog pattern | Week-1 ErgoAI form | Note |
+| SWI-Prolog pattern | ErgoAI form | Note |
 |---|---|---|
-| `Predicate(Var)` | `Predicate(?Var)` | Ergo variables are prefixed with `?`. |
+| `Predicate(Var)` | `Predicate(?Var)` | ErgoAI variables use a `?` prefix. |
 | `Head :- Body.` | `Head :- Body.` | Directional implication is retained. |
 | `A, B` | `A, B` | Conjunction is retained. |
-| `A ; B` | `A ; B` | Disjunction is available but not needed here. |
-| `\+ Goal` | `\naf Goal` | Deferred to a later semantic-parity slice. |
-| `Tax is Expr` | `?Tax \is Expr` | Ergo arithmetic evaluator. |
-| `_` | `?` or `?_` | Ergo anonymous-variable form. |
+| `Tax is Expr` | `?Tax \is Expr` | ErgoAI arithmetic evaluation. |
+| `_` | `?` | ErgoAI anonymous-variable form. |
 
-## Why arithmetic first?
+The §1 helpers avoid events, dates, cross-references, and default negation. They
+established the rule → fixture → oracle → report workflow.
 
-The §1 bracket helpers avoid most semantic ambiguity. They establish the migration
-workflow before we touch:
+## Week 2 — §2(b)(2)(B)–(C)
 
-- event-role predicates such as `agent_`, `patient_`, `start_`, `end_`;
-- date and interval reasoning;
-- section cross-references;
-- default negation and legal exceptions;
-- full case execution.
+| SARA Prolog pattern | Week 2 ErgoAI form | Decision |
+|---|---|---|
+| ISO date string `"2014-07-09"` | Integer `20140709` | Lossless normalization makes numeric ordering chronological. |
+| `is_before(A, B)` | `?A =< ?B` | SARA's helper is inclusive despite its name. |
+| `\+ start_(Event, _)` | `\naf exists(?Start)^(start_(?Event, ?Start))` | Explicit not-exists avoids ErgoAI's Exists-Not interpretation of free variables. |
+| `\+ s2_b_2_B(T, S, Y)` | `\naf s2_b_2_B(?T, ?S, ?Y)` | All three variables are bound earlier in the rule body. |
+| Negative case test `\+ GoalWithVariables` | `\naf exists(Vars)^(GoalWithVariables)` | Contradiction means the positive existential query cannot be derived; it is not explicit negation. |
 
-The reusable pattern is:
-
-**source rule → ErgoAI rule → fixture → parity oracle → regression report**
+ErgoAI's `\neg` is not used: SARA's negative cases contain no explicit negative
+fact. They ask whether the positive query fails under the benchmark's closed
+case facts. Direct engine validation remains pending.

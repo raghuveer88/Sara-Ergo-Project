@@ -1,0 +1,71 @@
+// SARA -> ErgoAI migration, Week 2
+// Scope: IRC Section 2(b)(2)(B)-(C), determination of marital status.
+// Upstream: statutes/prolog/section2.pl and statutes/source/section2 in SARA.
+//
+// SARA's ISO dates are normalized by the fixture renderer to YYYYMMDD integers.
+// Integer ordering therefore preserves chronological ordering for valid dates.
+
+first_day_year(?Year, ?Day) :-
+    ?Day \is (?Year * 10000) + 101.
+
+last_day_year(?Year, ?Day) :-
+    ?Day \is (?Year * 10000) + 1231.
+
+is_before(?Day1, ?Day2) :-
+    ?Day1 =< ?Day2.
+
+// An omitted interval endpoint is open. Explicit existential quantification is
+// required because ErgoAI's default negation of a free variable is not the
+// same as Prolog's \+ predicate(Event, _).
+sara_nra_started_by(?Event, ?Last_day) :-
+    0 < ?Last_day,
+    \naf exists(?Start)^(start_(?Event, ?Start)).
+
+sara_nra_started_by(?Event, ?Last_day) :-
+    start_(?Event, ?Start),
+    is_before(?Start, ?Last_day).
+
+sara_nra_ended_after(?Event, ?First_day) :-
+    0 < ?First_day,
+    \naf exists(?End)^(end_(?Event, ?End)).
+
+sara_nra_ended_after(?Event, ?First_day) :-
+    end_(?Event, ?End),
+    is_before(?First_day, ?End).
+
+// Section 2(b)(2)(B): a taxpayer is considered not married if the spouse is a
+// nonresident alien at any time during the taxable year.
+s2_b_2_B(?Taxp, ?Spouse, ?Taxy) :-
+    first_day_year(?Taxy, ?First_day),
+    last_day_year(?Taxy, ?Last_day),
+    marriage_(?Marriage),
+    agent_(?Marriage, ?Taxp),
+    agent_(?Marriage, ?Spouse),
+    nonresident_alien_(?Nra_event),
+    agent_(?Nra_event, ?Spouse),
+    sara_nra_started_by(?Nra_event, ?Last_day),
+    sara_nra_ended_after(?Nra_event, ?First_day).
+
+sara_marriage_continued_through_death(?Marriage, ?Death_day) :-
+    0 < ?Death_day,
+    \naf exists(?End)^(end_(?Marriage, ?End)).
+
+sara_marriage_continued_through_death(?Marriage, ?Death_day) :-
+    end_(?Marriage, ?End),
+    is_before(?Death_day, ?End).
+
+// Section 2(b)(2)(C): a taxpayer is considered married if the spouse died
+// during the taxable year, except for a spouse described in (B).
+s2_b_2_C(?Taxp, ?Marriage, ?Spouse, ?Taxy) :-
+    first_day_year(?Taxy, ?First_day),
+    last_day_year(?Taxy, ?Last_day),
+    marriage_(?Marriage),
+    agent_(?Marriage, ?Taxp),
+    agent_(?Marriage, ?Spouse),
+    \naf s2_b_2_B(?Taxp, ?Spouse, ?Taxy),
+    death_(?Death),
+    agent_(?Death, ?Spouse),
+    start_(?Death, ?Death_day),
+    sara_marriage_continued_through_death(?Marriage, ?Death_day),
+    is_before(?First_day, ?Death_day),
+    is_before(?Death_day, ?Last_day).

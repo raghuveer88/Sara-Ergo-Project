@@ -8,6 +8,7 @@ Upstream references:
 - `https://github.com/SgfdDttt/sara`
 - `https://github.com/ErgoAI`
 
-The ZIP does not vendor the full upstream SARA dataset or solver. It contains a
-new ErgoAI migration slice, validation utilities, tests, documentation, and a
-small regression fixture set.
+This repository does not vendor the full upstream SARA dataset or solver. It
+contains original ErgoAI migration rules, validation utilities, tests,
+documentation, and small regression fixture sets. Fixture metadata identifies
+the exact upstream SARA case and statute files used.

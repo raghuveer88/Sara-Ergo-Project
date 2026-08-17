@@ -1,0 +1,57 @@
+{
+  "execution_mode": "python_reference",
+  "ergoai_execution": "not_executed",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "s2_b_2_B_pos",
+      "expected": "entailment",
+      "observed": "entailment",
+      "passed": true,
+      "source": "cases/s2_b_2_B_pos.pl",
+      "split": "train",
+      "target_predicate": "s2_b_2_B",
+      "execution_mode": "python_reference",
+      "engine_status": "not_executed",
+      "discrepancy": "match"
+    },
+    {
+      "case_id": "s2_b_2_B_neg",
+      "expected": "contradiction",
+      "observed": "contradiction",
+      "passed": true,
+      "source": "cases/s2_b_2_B_neg.pl",
+      "split": "train",
+      "target_predicate": "s2_b_2_B",
+      "execution_mode": "python_reference",
+      "engine_status": "not_executed",
+      "discrepancy": "match"
+    },
+    {
+      "case_id": "s2_b_2_C_pos",
+      "expected": "entailment",
+      "observed": "entailment",
+      "passed": true,
+      "source": "cases/s2_b_2_C_pos.pl",
+      "split": "train",
+      "target_predicate": "s2_b_2_C",
+      "execution_mode": "python_reference",
+      "engine_status": "not_executed",
+      "discrepancy": "match"
+    },
+    {
+      "case_id": "s2_b_2_C_neg",
+      "expected": "contradiction",
+      "observed": "contradiction",
+      "passed": true,
+      "source": "cases/s2_b_2_C_neg.pl",
+      "split": "train",
+      "target_predicate": "s2_b_2_C",
+      "execution_mode": "python_reference",
+      "engine_status": "not_executed",
+      "discrepancy": "match"
+    }
+  ]
+}

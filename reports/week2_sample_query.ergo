@@ -1,0 +1,16 @@
+#include "ergo/section2_marital_status.ergo"
+
+// Generated from SARA cases/s2_b_2_C_neg.pl
+// Expected authoritative label: contradiction
+marriage_(alice_and_bob).
+agent_(alice_and_bob, alice).
+agent_(alice_and_bob, bob).
+start_(alice_and_bob, 19920203).
+death_(alice_dies).
+agent_(alice_dies, alice).
+start_(alice_dies, 20140709).
+end_(alice_dies, 20140709).
+nonresident_alien_(alice_is_a_nra).
+agent_(alice_is_a_nra, alice).
+
+?- \naf exists(?Marriage, ?Spouse)^(s2_b_2_C(bob, ?Marriage, ?Spouse, 2014)), writeln('SARA_ERGO_CASE_MATCH')@\io.

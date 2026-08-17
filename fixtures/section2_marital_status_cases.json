@@ -1,0 +1,126 @@
+[
+  {
+    "case_id": "s2_b_2_B_pos",
+    "source": {
+      "archive_url": "https://nlp.jhu.edu/law/sara/sara.tar.gz",
+      "case_file": "cases/s2_b_2_B_pos.pl",
+      "statute_files": [
+        "statutes/source/section2",
+        "statutes/prolog/section2.pl",
+        "statutes/prolog/utils.pl"
+      ]
+    },
+    "split": "train",
+    "facts": [
+      {"predicate": "marriage_", "arguments": ["alice_and_bob"]},
+      {"predicate": "agent_", "arguments": ["alice_and_bob", "alice"]},
+      {"predicate": "agent_", "arguments": ["alice_and_bob", "bob"]},
+      {"predicate": "start_", "arguments": ["alice_and_bob", 19920203]},
+      {"predicate": "nonresident_alien_", "arguments": ["alice_is_a_nra"]},
+      {"predicate": "agent_", "arguments": ["alice_is_a_nra", "alice"]},
+      {"predicate": "end_", "arguments": ["alice_is_a_nra", 20140709]}
+    ],
+    "query": {
+      "predicate": "s2_b_2_B",
+      "arguments": ["bob", "?Spouse", 2013]
+    },
+    "expected": "entailment",
+    "target_predicate": "s2_b_2_B",
+    "rule_files": ["ergo/section2_marital_status.ergo"],
+    "notes": "The spouse's open-start NRA interval overlaps tax year 2013. ISO dates are normalized to YYYYMMDD integers."
+  },
+  {
+    "case_id": "s2_b_2_B_neg",
+    "source": {
+      "archive_url": "https://nlp.jhu.edu/law/sara/sara.tar.gz",
+      "case_file": "cases/s2_b_2_B_neg.pl",
+      "statute_files": [
+        "statutes/source/section2",
+        "statutes/prolog/section2.pl",
+        "statutes/prolog/utils.pl"
+      ]
+    },
+    "split": "train",
+    "facts": [
+      {"predicate": "marriage_", "arguments": ["alice_and_bob"]},
+      {"predicate": "agent_", "arguments": ["alice_and_bob", "alice"]},
+      {"predicate": "agent_", "arguments": ["alice_and_bob", "bob"]},
+      {"predicate": "start_", "arguments": ["alice_and_bob", 19920203]},
+      {"predicate": "nonresident_alien_", "arguments": ["alice_is_a_nra"]},
+      {"predicate": "agent_", "arguments": ["alice_is_a_nra", "alice"]},
+      {"predicate": "end_", "arguments": ["alice_is_a_nra", 20140709]}
+    ],
+    "query": {
+      "predicate": "s2_b_2_B",
+      "arguments": ["bob", "?Spouse", 2015]
+    },
+    "expected": "contradiction",
+    "target_predicate": "s2_b_2_B",
+    "rule_files": ["ergo/section2_marital_status.ergo"],
+    "notes": "The spouse's NRA status ended before tax year 2015, so subsection (B) does not apply."
+  },
+  {
+    "case_id": "s2_b_2_C_pos",
+    "source": {
+      "archive_url": "https://nlp.jhu.edu/law/sara/sara.tar.gz",
+      "case_file": "cases/s2_b_2_C_pos.pl",
+      "statute_files": [
+        "statutes/source/section2",
+        "statutes/prolog/section2.pl",
+        "statutes/prolog/utils.pl"
+      ]
+    },
+    "split": "train",
+    "facts": [
+      {"predicate": "marriage_", "arguments": ["alice_and_bob"]},
+      {"predicate": "agent_", "arguments": ["alice_and_bob", "alice"]},
+      {"predicate": "agent_", "arguments": ["alice_and_bob", "bob"]},
+      {"predicate": "start_", "arguments": ["alice_and_bob", 19920203]},
+      {"predicate": "death_", "arguments": ["alice_dies"]},
+      {"predicate": "agent_", "arguments": ["alice_dies", "alice"]},
+      {"predicate": "start_", "arguments": ["alice_dies", 20140709]},
+      {"predicate": "end_", "arguments": ["alice_dies", 20140709]}
+    ],
+    "query": {
+      "predicate": "s2_b_2_C",
+      "arguments": ["bob", "?Marriage", "?Spouse", 2014]
+    },
+    "expected": "entailment",
+    "target_predicate": "s2_b_2_C",
+    "rule_files": ["ergo/section2_marital_status.ergo"],
+    "notes": "Alice died during Bob's 2014 taxable year and the subsection (B) NRA exception is absent."
+  },
+  {
+    "case_id": "s2_b_2_C_neg",
+    "source": {
+      "archive_url": "https://nlp.jhu.edu/law/sara/sara.tar.gz",
+      "case_file": "cases/s2_b_2_C_neg.pl",
+      "statute_files": [
+        "statutes/source/section2",
+        "statutes/prolog/section2.pl",
+        "statutes/prolog/utils.pl"
+      ]
+    },
+    "split": "train",
+    "facts": [
+      {"predicate": "marriage_", "arguments": ["alice_and_bob"]},
+      {"predicate": "agent_", "arguments": ["alice_and_bob", "alice"]},
+      {"predicate": "agent_", "arguments": ["alice_and_bob", "bob"]},
+      {"predicate": "start_", "arguments": ["alice_and_bob", 19920203]},
+      {"predicate": "death_", "arguments": ["alice_dies"]},
+      {"predicate": "agent_", "arguments": ["alice_dies", "alice"]},
+      {"predicate": "start_", "arguments": ["alice_dies", 20140709]},
+      {"predicate": "end_", "arguments": ["alice_dies", 20140709]},
+      {"predicate": "nonresident_alien_", "arguments": ["alice_is_a_nra"]},
+      {"predicate": "agent_", "arguments": ["alice_is_a_nra", "alice"]}
+    ],
+    "query": {
+      "predicate": "s2_b_2_C",
+      "arguments": ["bob", "?Marriage", "?Spouse", 2014]
+    },
+    "expected": "contradiction",
+    "target_predicate": "s2_b_2_C",
+    "rule_files": ["ergo/section2_marital_status.ergo"],
+    "notes": "Alice's open NRA interval makes subsection (B) apply, so the exception blocks subsection (C)."
+  }
+]

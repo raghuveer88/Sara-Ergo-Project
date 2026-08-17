@@ -1,35 +1,68 @@
-# SARA → ErgoAI: Week 1 Migration Slice
+# SARA → ErgoAI Migration
 
-This ZIP contains a realistic one-week code contribution for the SARA statutory
-reasoning project: a first ErgoAI conversion slice plus a regression-validation
-harness.
+## Goal
 
-## Scope
+This repository incrementally translates small, verifiable slices of the public
+[SARA statutory-reasoning benchmark](https://nlp.jhu.edu/law/sara/) to ErgoAI.
+Each slice pairs rules with focused fixtures, deterministic reference checks,
+runnable ErgoAI query files, tests, and machine-readable reports.
 
-The executable migration target is **SARA §1 tax-bracket arithmetic**. Those 20
-helper rules are a useful first step because they can be checked exactly before
-moving into more difficult logic involving legal exceptions, section
-cross-references, temporal constraints, negation, and event-role predicates.
+It is an incremental research project, not a complete SARA port or a production
+tax system.
+
+## Current status
+
+### Week 1 — Arithmetic migration foundation
+
+- Ported all 20 IRC §1 tax-bracket helper predicates.
+- Added a decimal-based Python parity oracle and 53 regression fixtures.
+- Covered the public `s1_a_2_iii_pos` example and every bracket boundary.
+- Added static ErgoAI checks, query rendering, and a JSON validation report.
+
+### Week 2 — §2 marital-status dependency and exception
+
+- Ported the focused §2(b)(2)(B)–(C) dependency slice.
+- Added the four authoritative SARA train cases
+  `s2_b_2_B_{pos,neg}` and `s2_b_2_C_{pos,neg}`.
+- Modeled the cross-reference from (C) to the nonresident-alien exception in (B).
+- Added schema/provenance checks, case rendering, a deterministic Python
+  reference evaluator, discrepancy classification, and case-level reports.
+- Hardened the external engine runner for missing executables, invalid templates,
+  timeouts, non-zero exits, stdout, and stderr.
+
+The dependency exercised in Week 2 is:
 
 ```text
-SARA_ErgoAI_Week1/
-├── ergo/section1_tax_brackets.ergo
-├── fixtures/section1_cases.json
-├── src/sara_ergo/
-├── tests/
-├── docs/PROLOG_TO_ERGO_MAPPING.md
-├── reports/
-├── WEEKLY_PROGRESS.md
-└── pyproject.toml
+marriage / death / NRA interval facts
+                 ↓
+      §2(b)(2)(B) NRA exception
+                 ↓ default negation
+      §2(b)(2)(C) marital status at death
+                 ↓
+       entailment or contradiction query
 ```
 
-## Setup
+## Architecture
+
+- `ergo/` — hand-translated ErgoAI rules.
+- `fixtures/` — small regression sets with upstream provenance.
+- `src/sara_ergo/section1.py` — Week 1 arithmetic oracle.
+- `src/sara_ergo/cases.py` — Week 2 fixture schema and loading.
+- `src/sara_ergo/case_reference.py` — deterministic evaluator for the selected slice.
+- `src/sara_ergo/case_render.py` — complete ErgoAI case-program rendering.
+- `src/sara_ergo/case_validation.py` — comparison and discrepancy reports.
+- `src/sara_ergo/runner.py` — caller-configured external engine execution.
+- `tests/` — unit, CLI, rendering, static-rule, and regression tests.
+- `reports/` — reproducible validation evidence and sample queries.
+
+## Installation
+
+Python 3.10 or newer is required.
 
 ```bash
 python -m venv .venv
-# Windows
-.venv\Scripts\activate
-
+# Windows: .venv\Scripts\activate
+# POSIX: source .venv/bin/activate
 python -m pip install -e ".[dev]"
 ```
 
@@ -39,70 +72,84 @@ python -m pip install -e ".[dev]"
 python -m pytest -q
 ```
 
-The suite checks:
+GitHub Actions runs the suite on Python 3.10, 3.11, and 3.12. Normal CI does
+not require SWI-Prolog or ErgoAI.
 
-- the public SARA `s1_a_2_iii_pos` value (`95129 -> 22018`);
-- boundary behavior around every bracket edge;
-- exact bracket selection;
-- fixture integrity;
-- presence of all 20 ErgoAI predicates;
-- generated ErgoAI regression queries.
+## Validation and CLI usage
 
-## Python parity oracle
+All Week 1 commands remain supported.
 
 ```bash
 sara-ergo oracle --status married_joint --income 95129
-```
-
-Expected:
-
-```text
-filing_status=married_joint
-taxable_income=95129
-ergo_predicate=s1_a_iii
-tax=22018
-```
-
-## Fixture validation
-
-```bash
 sara-ergo validate-fixtures
-```
-
-Output is written to:
-
-```text
-reports/section1_validation.json
-```
-
-## Render an ErgoAI query
-
-```bash
-sara-ergo render-query \
-  --status married_joint \
-  --income 95129 \
+sara-ergo render-query --status married_joint --income 95129 \
   --output reports/query_95129.ergo
 ```
 
-## Direct ErgoAI execution
+Week 2 commands:
 
-`src/sara_ergo/runner.py` takes a caller-supplied command template containing
-`{file}`. It intentionally does not hard-code an ErgoAI launcher or installation
-path.
+```bash
+sara-ergo validate-cases
+sara-ergo render-case-query --case-id s2_b_2_C_neg \
+  --output reports/week2_sample_query.ergo
+sara-ergo validate-all
+```
 
-This package therefore does **not** claim that ErgoAI itself was executed in the
-build environment. The Python regression suite and static ErgoAI checks are run
-and recorded here; actual engine parity should be run in the Stony Brook/SARA
-development environment where ErgoAI is installed.
+Successful aggregate validation reports 53 Week 1 cases and 4 Week 2 cases.
+CLI data, file, case-ID, and rule-file errors return non-zero exit codes with a
+concise error message.
 
-## Why this is useful beyond Week 1
+## Upstream provenance
 
-The durable contribution is the validation pattern:
+Week 2 uses only material from the official SARA archive:
 
-**SARA source rule → ErgoAI port → deterministic fixture → oracle → boundary
-tests → JSON report**
+- `statutes/source/section2`
+- `statutes/prolog/section2.pl`
+- `statutes/prolog/utils.pl`
+- `cases/s2_b_2_B_pos.pl`
+- `cases/s2_b_2_B_neg.pl`
+- `cases/s2_b_2_C_pos.pl`
+- `cases/s2_b_2_C_neg.pl`
+- `splits/train`
 
-That same structure can be reused as the migration expands into cross-references,
-legal exceptions, variable bindings, dates, negation, and full benchmark cases.
+Fixtures preserve the case filename, split, archive URL, and statute-file list.
+ISO dates from SARA are normalized losslessly to `YYYYMMDD` integers in generated
+ErgoAI programs so ordinary numeric comparison preserves chronological order.
 
-See `WEEKLY_PROGRESS.md` for completed/deferred scope.
+## ErgoAI execution status
+
+No ErgoAI launcher was found in the development environment. The project
+therefore validates fixture structure, rule/query generation, static predicate
+presence, and behavior of the independent Python reference evaluator. It does
+not claim direct ErgoAI execution or engine parity.
+
+`run_engine()` accepts a caller-supplied command template containing `{file}` for
+an environment where ErgoAI is installed. Its subprocess paths are unit-tested
+with mocks.
+
+## SWI-Prolog status
+
+SWI-Prolog was not installed in the development environment, so the original
+cases were not executed locally. Expected labels come directly from the four
+authoritative SARA case definitions. No Prolog output is fabricated.
+
+## Limitations
+
+- Only §1 arithmetic helpers and §2(b)(2)(B)–(C) are translated.
+- The Week 2 Python evaluator is a focused reference implementation, not an
+  ErgoAI emulator and not a general legal rule engine.
+- Direct Prolog-to-ErgoAI semantic parity remains unverified by either engine.
+- Open intervals use default negation over missing endpoints; the translation is
+  explicit about ErgoAI's not-exists quantifier but still needs engine testing.
+- The full §2 head-of-household rule, §7703, §151, §152, other statutes, and the
+  complete benchmark remain out of scope.
+
+## Next step
+
+Run the generated Week 2 programs in a real ErgoAI installation, compare engine
+results with the committed report, and then extend one level upward into the
+§2(b)(1) head-of-household dependency chain without broadening fixture scope.
+
+See [WEEKLY_PROGRESS.md](WEEKLY_PROGRESS.md) and
+[docs/WEEK2_DEPENDENCY_SLICE.md](docs/WEEK2_DEPENDENCY_SLICE.md) for the research
+record and translation details.
